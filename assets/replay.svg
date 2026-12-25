@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+  <title id="title">SuperPy 離線重播｜撤單途中又成交</title>
+  <desc id="desc">委託三千股，兩筆不同成交各一千股，重複回報不增加部位，最終持股兩千股。</desc>
+  <rect width="1200" height="310" rx="22" fill="#092636"/>
+  <g font-family="system-ui,Microsoft JhengHei,sans-serif" fill="#f2fffc">
+    <text x="48" y="52" font-size="23" font-weight="700" fill="#6be6d2">SuperPy　/　OFFLINE REPLAY</text>
+    <text x="1150" y="52" text-anchor="end" font-size="20" fill="#b5d8e5">TW　·　tw-late-fill</text>
+    <text x="48" y="111" font-size="36" font-weight="700">撤單途中又收到成交，庫存該加幾次？</text>
+    <path d="M88 177H1110" stroke="#568196" stroke-width="3"/>
+    <path d="M88 177H690" stroke="#58e0c6" stroke-width="4"/>
+    <g stroke="#092636" stroke-width="6" fill="#58e0c6">
+      <circle cx="92" cy="177" r="13"/><circle cx="292" cy="177" r="13"/>
+      <circle cx="490" cy="177" r="13" fill="#ffd78c"/><circle cx="690" cy="177" r="13"/>
+      <circle cx="891" cy="177" r="13" fill="#ffd78c"/><circle cx="1096" cy="177" r="13"/>
+    </g>
+    <g text-anchor="middle" font-size="22" font-weight="600">
+      <text x="92" y="223">買進委託</text><text x="292" y="223">成交 E1</text>
+      <text x="490" y="223">要求撤單</text><text x="690" y="223">成交 E2</text>
+      <text x="891" y="223">再收到 E2</text><text x="1096" y="223">核對庫存</text>
+      <g fill="#89eee0" font-size="21">
+        <text x="92" y="264">3,000 股</text><text x="292" y="264">+1,000 股</text>
+        <text x="490" y="264" fill="#ffd78c">等待確認</text><text x="690" y="264">+1,000 股</text>
+        <text x="891" y="264" fill="#ffd78c">不重複入帳</text><text x="1096" y="264">2,000 股</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "tw-pattern-order-sell-equal-twd",
+  "title": "賣出，成交價等於限價",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 7000,
+  "events": [
+    {
+      "ms": 0,
+      "type": "inventory",
+      "held": 7000,
+      "available": 7000
+    },
+    {
+      "ms": 250,
+      "type": "submit",
+      "side": "sell",
+      "qty": 4000,
+      "limit": "100.00"
+    },
+    {
+      "ms": 500,
+      "type": "ack"
+    },
+    {
+      "ms": 750,
+      "type": "fill",
+      "execution": "E1",
+      "qty": 4000,
+      "price": "100.00"
+    },
+    {
+      "ms": 1000,
+      "type": "terminal",
+      "status": "filled",
+      "filled": 4000
+    },
+    {
+      "ms": 1250,
+      "type": "order_query",
+      "status": "filled",
+      "filled": 4000
+    },
+    {
+      "ms": 1500,
+      "type": "inventory",
+      "held": 3000,
+      "available": null
+    }
+  ],
+  "expected": {
+    "status": "filled",
+    "held": 3000,
+    "filled": 4000,
+    "value": "400000.00"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "tw-odd",
+  "title": "零股庫存與可賣量",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 237,
+  "events": [
+    {"ms":0,"type":"inventory","held":237,"available":137}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 237,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

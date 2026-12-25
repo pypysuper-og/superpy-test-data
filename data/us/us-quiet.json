@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "us-quiet",
+  "title": "長時間無成交後恢復報價",
+  "source": "synthetic",
+  "kind": "replay",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"quote","last":"100.00","bid":"99.99","ask":"100.01","trade_shares":1,"bid_shares":4,"ask_shares":6},
+    {"ms":90000,"type":"quote","last":"99.99","bid":"99.99","ask":"100.01","trade_shares":1,"bid_shares":4,"ask_shares":6}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

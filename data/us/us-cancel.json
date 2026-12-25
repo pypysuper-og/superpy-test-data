@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "us-cancel",
+  "title": "未成交即撤單",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3,"limit":"100.00"},
+    {"ms":100,"type":"ack"},
+    {"ms":200,"type":"cancel_request"},
+    {"ms":300,"type":"terminal","status":"canceled","filled":0},
+    {"ms":400,"type":"order_query","status":"canceled","filled":0},
+    {"ms":500,"type":"inventory","held":0,"available":0}
+  ],
+  "expected": {
+    "status": "canceled",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "tw-split",
+  "title": "多價位分批成交",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3000,"limit":"100.00"},
+    {"ms":100,"type":"ack"},
+    {"ms":200,"type":"fill","execution":"E1","qty":1000,"price":"100.00"},
+    {"ms":300,"type":"fill","execution":"E2","qty":1000,"price":"99.90"},
+    {"ms":400,"type":"fill","execution":"E3","qty":1000,"price":"100.00"},
+    {"ms":500,"type":"terminal","status":"filled","filled":3000},
+    {"ms":600,"type":"inventory","held":3000,"available":null}
+  ],
+  "expected": {
+    "status": "filled",
+    "held": 3000,
+    "filled": 3000,
+    "value": "299900.00"
+  }
+}

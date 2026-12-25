@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "tw-pattern-quote-down",
+  "title": "相鄰成交價下降",
+  "source": "synthetic",
+  "kind": "replay",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {
+      "ms": 0,
+      "type": "quote",
+      "last": "100.00",
+      "bid": "99.90",
+      "ask": "100.50",
+      "trade_shares": 1000,
+      "bid_shares": 4000,
+      "ask_shares": 6000
+    },
+    {
+      "ms": 250,
+      "type": "quote",
+      "last": "99.90",
+      "bid": "99.90",
+      "ask": "100.50",
+      "trade_shares": 1000,
+      "bid_shares": 4000,
+      "ask_shares": 6000
+    }
+  ],
+  "expected": {
+    "status": "none",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

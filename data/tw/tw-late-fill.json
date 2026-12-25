@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "tw-late-fill",
+  "title": "撤單途中成交，重複回報只記一次",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"inventory","held":0,"available":0},
+    {"ms":100,"type":"quote","last":"100.00","bid":"99.90","ask":"100.50","trade_shares":1000,"bid_shares":4000,"ask_shares":6000},
+    {"ms":200,"type":"submit","side":"buy","qty":3000,"limit":"100.00"},
+    {"ms":300,"type":"ack"},
+    {"ms":400,"type":"fill","execution":"E1","qty":1000,"price":"100.00"},
+    {"ms":500,"type":"cancel_request"},
+    {"ms":600,"type":"fill","execution":"E2","qty":1000,"price":"99.90"},
+    {"ms":700,"type":"fill","execution":"E2","qty":1000,"price":"99.90"},
+    {"ms":800,"type":"terminal","status":"canceled","filled":2000},
+    {"ms":900,"type":"order_query","status":"canceled","filled":2000},
+    {"ms":1000,"type":"inventory","held":2000,"available":null}
+  ],
+  "expected": {
+    "status": "canceled",
+    "held": 2000,
+    "filled": 2000,
+    "value": "199900.00"
+  }
+}

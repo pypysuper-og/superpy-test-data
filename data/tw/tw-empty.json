@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "tw-empty",
+  "title": "空庫存",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"inventory","held":0,"available":0}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

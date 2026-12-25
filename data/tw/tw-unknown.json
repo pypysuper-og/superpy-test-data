@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "tw-unknown",
+  "title": "送單逾時，結果未知，不重送",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3000,"limit":"100.00"},
+    {"ms":100,"type":"timeout"}
+  ],
+  "expected": {
+    "status": "unknown",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

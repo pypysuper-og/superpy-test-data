@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "us-pattern-settlement-mut",
+  "title": "外幣交割，成交總額以美元記錄",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {
+      "ms": 0,
+      "type": "submit",
+      "side": "buy",
+      "qty": 4,
+      "limit": "100.00"
+    },
+    {
+      "ms": 250,
+      "type": "ack"
+    },
+    {
+      "ms": 500,
+      "type": "fill",
+      "execution": "E1",
+      "qty": 4,
+      "price": "100.00"
+    },
+    {
+      "ms": 750,
+      "type": "terminal",
+      "status": "filled",
+      "filled": 4
+    },
+    {
+      "ms": 1000,
+      "type": "order_query",
+      "status": "filled",
+      "filled": 4
+    },
+    {
+      "ms": 1250,
+      "type": "inventory",
+      "held": 4,
+      "available": null
+    }
+  ],
+  "expected": {
+    "status": "filled",
+    "held": 4,
+    "filled": 4,
+    "value": "400.00"
+  }
+}

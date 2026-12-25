@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "us-snapshot",
+  "title": "成交價與最佳一檔",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"quote","last":"100.00","bid":"99.99","ask":"100.01","trade_shares":1,"bid_shares":4,"ask_shares":6}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

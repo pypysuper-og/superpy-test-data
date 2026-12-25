@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "us-pattern-order-buy-rejected-twd",
+  "title": "買進，明確拒單",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "TWD",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {
+      "ms": 0,
+      "type": "inventory",
+      "held": 0,
+      "available": 0
+    },
+    {
+      "ms": 250,
+      "type": "submit",
+      "side": "buy",
+      "qty": 4,
+      "limit": "100.00"
+    },
+    {
+      "ms": 500,
+      "type": "terminal",
+      "status": "rejected",
+      "filled": 0
+    },
+    {
+      "ms": 750,
+      "type": "order_query",
+      "status": "rejected",
+      "filled": 0
+    },
+    {
+      "ms": 1000,
+      "type": "inventory",
+      "held": 0,
+      "available": null
+    }
+  ],
+  "expected": {
+    "status": "rejected",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "tw-reconnect",
+  "title": "斷線後重新查單與庫存，重複成交去重",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"quote","last":"100.00","bid":"99.90","ask":"100.50","trade_shares":1000,"bid_shares":4000,"ask_shares":6000},
+    {"ms":100,"type":"submit","side":"buy","qty":3000,"limit":"100.00"},
+    {"ms":200,"type":"ack"},
+    {"ms":300,"type":"fill","execution":"E1","qty":1000,"price":"100.00"},
+    {"ms":400,"type":"disconnect"},
+    {"ms":500,"type":"reconnect"},
+    {"ms":600,"type":"order_query","status":"partial","filled":1000},
+    {"ms":700,"type":"fill","execution":"E1","qty":1000,"price":"100.00"},
+    {"ms":800,"type":"inventory","held":1000,"available":null},
+    {"ms":900,"type":"quote","last":"100.00","bid":"99.90","ask":"100.50","trade_shares":1000,"bid_shares":4000,"ask_shares":6000}
+  ],
+  "expected": {
+    "status": "partial",
+    "held": 1000,
+    "filled": 1000,
+    "value": "100000.00"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "us-partial",
+  "title": "部分成交與查單",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3,"limit":"100.00"},
+    {"ms":100,"type":"ack"},
+    {"ms":200,"type":"fill","execution":"E1","qty":1,"price":"100.00"},
+    {"ms":300,"type":"order_query","status":"partial","filled":1},
+    {"ms":400,"type":"inventory","held":1,"available":null}
+  ],
+  "expected": {
+    "status": "partial",
+    "held": 1,
+    "filled": 1,
+    "value": "100.00"
+  }
+}

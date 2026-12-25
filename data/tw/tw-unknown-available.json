@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "tw-unknown-available",
+  "title": "庫存已知，可賣量未知",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 5000,
+  "events": [
+    {"ms":0,"type":"inventory","held":5000,"available":null}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 5000,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

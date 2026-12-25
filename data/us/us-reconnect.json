@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "us-reconnect",
+  "title": "斷線後重新查單與庫存，重複成交去重",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"quote","last":"100.00","bid":"99.99","ask":"100.01","trade_shares":1,"bid_shares":4,"ask_shares":6},
+    {"ms":100,"type":"submit","side":"buy","qty":3,"limit":"100.00"},
+    {"ms":200,"type":"ack"},
+    {"ms":300,"type":"fill","execution":"E1","qty":1,"price":"100.00"},
+    {"ms":400,"type":"disconnect"},
+    {"ms":500,"type":"reconnect"},
+    {"ms":600,"type":"order_query","status":"partial","filled":1},
+    {"ms":700,"type":"fill","execution":"E1","qty":1,"price":"100.00"},
+    {"ms":800,"type":"inventory","held":1,"available":null},
+    {"ms":900,"type":"quote","last":"100.00","bid":"99.99","ask":"100.01","trade_shares":1,"bid_shares":4,"ask_shares":6}
+  ],
+  "expected": {
+    "status": "partial",
+    "held": 1,
+    "filled": 1,
+    "value": "100.00"
+  }
+}

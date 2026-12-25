@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "tw-snapshot",
+  "title": "成交價與最佳一檔",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"quote","last":"100.00","bid":"99.90","ask":"100.50","trade_shares":1000,"bid_shares":4000,"ask_shares":6000}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

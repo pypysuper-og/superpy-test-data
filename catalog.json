@@ -1,0 +1,1052 @@
+{
+  "library": "superpy-test-data",
+  "version": "1.0.0",
+  "schema": 1,
+  "source": "synthetic",
+  "boundary": "normalized",
+  "sdk_required": false,
+  "login_required": false,
+  "network_required": false,
+  "cases": [
+    {
+      "id": "tw-cancel-failed",
+      "title": "撤單失敗，原單仍可成交",
+      "market": "TW",
+      "path": "data/tw/tw-cancel-failed.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "cancel_rejected",
+        "cancel_request",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "5eb1d24d90ea9d50e161570988def29eb0752d2686c5530748a63a4a243d2591"
+    },
+    {
+      "id": "tw-cancel",
+      "title": "未成交即撤單",
+      "market": "TW",
+      "path": "data/tw/tw-cancel.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "cancel_request",
+        "canceled",
+        "inventory",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "e8a1f04c83b1da43438a19645597166ef7960159812d0f217803bf5665064343"
+    },
+    {
+      "id": "tw-depth-only",
+      "title": "只有委買賣更新，沿用上次成交價",
+      "market": "TW",
+      "path": "data/tw/tw-depth-only.json",
+      "tags": [
+        "TWD",
+        "none",
+        "quote",
+        "replay"
+      ],
+      "sha256": "78abff49b456ccbc57edd5cc679dea0b2b1894e0c8e4ea240edff9303dc0a4f2"
+    },
+    {
+      "id": "tw-empty",
+      "title": "空庫存",
+      "market": "TW",
+      "path": "data/tw/tw-empty.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "50ee4bece17dcdb8d40470770d721b658fc8460be8798d8c0cf5883d4b78f934"
+    },
+    {
+      "id": "tw-full",
+      "title": "一次成交與庫存核對",
+      "market": "TW",
+      "path": "data/tw/tw-full.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "quote",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "0227310e78e10a4343993674279ea5de8d71e22ffbb57757d7b7ad88c99408c1"
+    },
+    {
+      "id": "tw-late-fill",
+      "title": "撤單途中成交，重複回報只記一次",
+      "market": "TW",
+      "path": "data/tw/tw-late-fill.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "cancel_request",
+        "canceled",
+        "fill",
+        "inventory",
+        "limit",
+        "order_query",
+        "quote",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "16ab78471e0291c7aa9561939041b5d585e853339d25b4b3330ce95ba0a4dabb"
+    },
+    {
+      "id": "tw-odd",
+      "title": "零股庫存與可賣量",
+      "market": "TW",
+      "path": "data/tw/tw-odd.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "51087b1dc213d15ff6519ffb8691f528da772aaf08dc846ee607798fe8847c10"
+    },
+    {
+      "id": "tw-partial",
+      "title": "部分成交與查單",
+      "market": "TW",
+      "path": "data/tw/tw-partial.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "inventory",
+        "limit",
+        "order_query",
+        "partial",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "0be9df4cdaafb47114c627c5511d8b973f889e100a72da7c1d130ce602762cad"
+    },
+    {
+      "id": "tw-pattern-holding-positive",
+      "title": "持有庫存，可賣量未知",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-holding-positive.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none",
+        "pattern"
+      ],
+      "sha256": "da842e136f37c908ca6f024abc4764ab737e567a8b73e5782b4eabb7160daa7b"
+    },
+    {
+      "id": "tw-pattern-order-buy-better-twd",
+      "title": "買進，成交價優於限價",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-order-buy-better-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "3fed7b37941c6b8146e8bac7f9ae4f87b139d262630bc56981fb90778cf0f535"
+    },
+    {
+      "id": "tw-pattern-order-buy-equal-twd",
+      "title": "買進，成交價等於限價",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-order-buy-equal-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "abbad27236f110ffbaaa01b19c06998be8b48647e5862353874f6f1c2115fa80"
+    },
+    {
+      "id": "tw-pattern-order-buy-market-twd",
+      "title": "買進，市價成交",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-order-buy-market-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "market",
+        "order_query",
+        "pattern",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "95f3dfb8dbfd4e26fd2a1a4fd9d7acece46cf7499c88c48c8d5b610ea1ca82bb"
+    },
+    {
+      "id": "tw-pattern-order-sell-better-twd",
+      "title": "賣出，成交價優於限價",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-order-sell-better-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "423801d97afade741d021540f0a4bcc85443dc684acd522735762b369ab8d11d"
+    },
+    {
+      "id": "tw-pattern-order-sell-equal-twd",
+      "title": "賣出，成交價等於限價",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-order-sell-equal-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "065da75b7c796feb64be9eb3e62320e3051d256188c40c767a1d086c654beccb"
+    },
+    {
+      "id": "tw-pattern-order-sell-market-twd",
+      "title": "賣出，市價成交",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-order-sell-market-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "market",
+        "order_query",
+        "pattern",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "040d374ba1fa928c4a7b9fbd6b0760894dc8b8378d93a280a22d006f048269a5"
+    },
+    {
+      "id": "tw-pattern-quote-down",
+      "title": "相鄰成交價下降",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-quote-down.json",
+      "tags": [
+        "TWD",
+        "none",
+        "pattern",
+        "quote",
+        "replay"
+      ],
+      "sha256": "c3f595101c8fc934e476647deabd031ff332e6dc3c3f1a00004f98eadc45ee45"
+    },
+    {
+      "id": "tw-pattern-quote-flat",
+      "title": "相鄰成交價持平",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-quote-flat.json",
+      "tags": [
+        "TWD",
+        "none",
+        "pattern",
+        "quote",
+        "replay"
+      ],
+      "sha256": "26995d1750bc1bf5cdb21b49aef08aa176fc17fc58fff5f919e969b0a73a5a42"
+    },
+    {
+      "id": "tw-pattern-quote-up",
+      "title": "相鄰成交價上升",
+      "market": "TW",
+      "path": "data/tw/tw-pattern-quote-up.json",
+      "tags": [
+        "TWD",
+        "none",
+        "pattern",
+        "quote",
+        "replay"
+      ],
+      "sha256": "59f84605927189c15ea7168b37ada1fab21fbd4a22db5236c592fec4b40e4c5e"
+    },
+    {
+      "id": "tw-quiet",
+      "title": "長時間無成交後恢復報價",
+      "market": "TW",
+      "path": "data/tw/tw-quiet.json",
+      "tags": [
+        "TWD",
+        "none",
+        "quote",
+        "replay"
+      ],
+      "sha256": "94d4896e11891bcf4d6497e19aefeb35545269418899f6ae2ebe0b99346a60c5"
+    },
+    {
+      "id": "tw-reconnect",
+      "title": "斷線後重新查單與庫存，重複成交去重",
+      "market": "TW",
+      "path": "data/tw/tw-reconnect.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "disconnect",
+        "fill",
+        "inventory",
+        "limit",
+        "order_query",
+        "partial",
+        "quote",
+        "reconnect",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "aabf05dd2bbc7926653f2def27b95c7f728914a0c5ea2062e1c3a3a3a52107d8"
+    },
+    {
+      "id": "tw-recover",
+      "title": "逾時後查單確認已受理",
+      "market": "TW",
+      "path": "data/tw/tw-recover.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "fill",
+        "limit",
+        "order_query",
+        "partial",
+        "scenario",
+        "submit",
+        "timeout"
+      ],
+      "sha256": "f4aa9c895926be8bb5e529e338adbd57c67dc5a968d29eb3e16f5eb7899d4103"
+    },
+    {
+      "id": "tw-rejected",
+      "title": "新單遭明確拒絕",
+      "market": "TW",
+      "path": "data/tw/tw-rejected.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "inventory",
+        "limit",
+        "order_query",
+        "rejected",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "76b731948eb42019d4ffbc03a845bba597c159ac633ca521a2352b09bf6dd079"
+    },
+    {
+      "id": "tw-reserved",
+      "title": "部分持股已保留",
+      "market": "TW",
+      "path": "data/tw/tw-reserved.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "a39362c563132b15d4f94445ad74378f2b5cbf907a6234958b422e369e4d7047"
+    },
+    {
+      "id": "tw-sell",
+      "title": "賣出部分原有持股",
+      "market": "TW",
+      "path": "data/tw/tw-sell.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "a519367102f40a792be86b9bfdb3c53862ed05b0f9488a28060f6c785b322084"
+    },
+    {
+      "id": "tw-snapshot",
+      "title": "成交價與最佳一檔",
+      "market": "TW",
+      "path": "data/tw/tw-snapshot.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "none",
+        "quote"
+      ],
+      "sha256": "30b1e18ca7cce945ded9fb54ce97baa8a8830554bf3700da3572fdf1ca2acbc4"
+    },
+    {
+      "id": "tw-split",
+      "title": "多價位分批成交",
+      "market": "TW",
+      "path": "data/tw/tw-split.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "718f42151022e15763925fdc75daef633fa9dde0829e710729de9aa2fe0344ca"
+    },
+    {
+      "id": "tw-unknown-available",
+      "title": "庫存已知，可賣量未知",
+      "market": "TW",
+      "path": "data/tw/tw-unknown-available.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "30c6ad86cc0bbece2d1efeca1d7d4fa0f056af1b3fb53978f1456dfe0f948b30"
+    },
+    {
+      "id": "tw-unknown",
+      "title": "送單逾時，結果未知，不重送",
+      "market": "TW",
+      "path": "data/tw/tw-unknown.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "limit",
+        "scenario",
+        "submit",
+        "timeout",
+        "unknown"
+      ],
+      "sha256": "c7d24ade4be06b59be9f94e2cc795e855eb84056b568986e0efdd622910c61e1"
+    },
+    {
+      "id": "tw-working",
+      "title": "委託已受理，尚未成交",
+      "market": "TW",
+      "path": "data/tw/tw-working.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "working"
+      ],
+      "sha256": "06b3c580e23912735141c5abbb81527d6260fbcbfae52303b77823fec4e6c2d4"
+    },
+    {
+      "id": "us-cancel-failed",
+      "title": "撤單失敗，原單仍可成交",
+      "market": "US",
+      "path": "data/us/us-cancel-failed.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "cancel_rejected",
+        "cancel_request",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "fb60d5957f08e37a82da8ad24ef85129698e7a3a867b7694a84c6b8841109420"
+    },
+    {
+      "id": "us-cancel",
+      "title": "未成交即撤單",
+      "market": "US",
+      "path": "data/us/us-cancel.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "cancel_request",
+        "canceled",
+        "inventory",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "87ad55669253be33f9afbabdfaf24355dc53550e00e99f4d3d3f11efd08fdd31"
+    },
+    {
+      "id": "us-depth-only",
+      "title": "只有委買賣更新，沿用上次成交價",
+      "market": "US",
+      "path": "data/us/us-depth-only.json",
+      "tags": [
+        "MUT",
+        "none",
+        "quote",
+        "replay"
+      ],
+      "sha256": "d14e2d2d68d515b90d779c1b712319f00c1e07ec56bf77366ff3db314ad524fb"
+    },
+    {
+      "id": "us-empty",
+      "title": "空庫存",
+      "market": "US",
+      "path": "data/us/us-empty.json",
+      "tags": [
+        "MUT",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "8514e5a029c0b2749fc8cb0f0560c6cb6c76dbd048174fce7f6103b348d2a67c"
+    },
+    {
+      "id": "us-full",
+      "title": "一次成交與庫存核對",
+      "market": "US",
+      "path": "data/us/us-full.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "quote",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "0cfc956973ed505aa31e0af09ff15017515d48dee19f7f8e93814fef3d0ec2b5"
+    },
+    {
+      "id": "us-late-fill",
+      "title": "撤單途中成交，重複回報只記一次",
+      "market": "US",
+      "path": "data/us/us-late-fill.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "cancel_request",
+        "canceled",
+        "fill",
+        "inventory",
+        "limit",
+        "order_query",
+        "quote",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "23229524e48a01a68a02de904552b67c47f1a27489d4605a96904aa2064d8000"
+    },
+    {
+      "id": "us-partial",
+      "title": "部分成交與查單",
+      "market": "US",
+      "path": "data/us/us-partial.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "fill",
+        "inventory",
+        "limit",
+        "order_query",
+        "partial",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "bddd79e6fa5fad58edc6551292a62433206ed9fe2065dcafdf19e55b31f4b227"
+    },
+    {
+      "id": "us-pattern-holding-empty",
+      "title": "查詢成功且庫存為空",
+      "market": "US",
+      "path": "data/us/us-pattern-holding-empty.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none",
+        "pattern"
+      ],
+      "sha256": "79b80fda2cf22d8f8d37d6696a5b2399bc34d236c1aefc778fb528db38827281"
+    },
+    {
+      "id": "us-pattern-holding-positive",
+      "title": "持有庫存，可賣量未知",
+      "market": "US",
+      "path": "data/us/us-pattern-holding-positive.json",
+      "tags": [
+        "TWD",
+        "fixture",
+        "inventory",
+        "none",
+        "pattern"
+      ],
+      "sha256": "42b29a3a4ec6dc312df823fe636f66f678677b75e62ecd62f254ee25948c21fd"
+    },
+    {
+      "id": "us-pattern-order-buy-better-twd",
+      "title": "買進，成交價優於限價",
+      "market": "US",
+      "path": "data/us/us-pattern-order-buy-better-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "83969973c1785e9836228d0762f11c3ba75b97d16efb5d4e984cba23e4671e8c"
+    },
+    {
+      "id": "us-pattern-order-buy-equal-twd",
+      "title": "買進，成交價等於限價",
+      "market": "US",
+      "path": "data/us/us-pattern-order-buy-equal-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "b4c16e106c103e3fc7079c66a2ce0bad61b03ee3e2cd9d68e76a748e18ed051c"
+    },
+    {
+      "id": "us-pattern-order-buy-rejected-twd",
+      "title": "買進，明確拒單",
+      "market": "US",
+      "path": "data/us/us-pattern-order-buy-rejected-twd.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "rejected",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "352f1c2c493cc53c5a323dcbf2e041de2f6b3c2de6b39509c41858f3e075b597"
+    },
+    {
+      "id": "us-pattern-order-sell-better-twd",
+      "title": "賣出，成交價優於限價",
+      "market": "US",
+      "path": "data/us/us-pattern-order-sell-better-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "24724b7606fc793466467229e7a5a29452370efcbe6ba5028be997a7dd9287cc"
+    },
+    {
+      "id": "us-pattern-order-sell-equal-twd",
+      "title": "賣出，成交價等於限價",
+      "market": "US",
+      "path": "data/us/us-pattern-order-sell-equal-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "c4a64e30799602aaef71458c675893bcdeec393f20deea3122331d4c6c04191e"
+    },
+    {
+      "id": "us-pattern-quote-above",
+      "title": "決策報價高於委託限價",
+      "market": "US",
+      "path": "data/us/us-pattern-quote-above.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "limit",
+        "pattern",
+        "pending",
+        "quote",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "0342efed9af3893a0a2ea08cbdabae2ec2369b13e1e563a39f502d1418f38288"
+    },
+    {
+      "id": "us-pattern-quote-below",
+      "title": "決策報價低於委託限價",
+      "market": "US",
+      "path": "data/us/us-pattern-quote-below.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "limit",
+        "pattern",
+        "pending",
+        "quote",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "c854cee83ffd24ea0e6e7cd4be840bdd02512aa87ef4d9eee075d73b2cdd5d43"
+    },
+    {
+      "id": "us-pattern-quote-equal",
+      "title": "決策報價等於委託限價",
+      "market": "US",
+      "path": "data/us/us-pattern-quote-equal.json",
+      "tags": [
+        "TWD",
+        "buy",
+        "limit",
+        "pattern",
+        "pending",
+        "quote",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "6fad1354ed557c9d6bf2cdd96b7270f18dcf91203abedd64f24a5fb4eef6543f"
+    },
+    {
+      "id": "us-pattern-settlement-mut",
+      "title": "外幣交割，成交總額以美元記錄",
+      "market": "US",
+      "path": "data/us/us-pattern-settlement-mut.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "pattern",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "b6bc2bba9a59390c3ea5bab019153a92c63c29f7094cd9a5c4132713268a5395"
+    },
+    {
+      "id": "us-quiet",
+      "title": "長時間無成交後恢復報價",
+      "market": "US",
+      "path": "data/us/us-quiet.json",
+      "tags": [
+        "MUT",
+        "none",
+        "quote",
+        "replay"
+      ],
+      "sha256": "df12c5c48d8b3f21c7aaa9118c11811af5eaedb38cab1a2290f3f4503a9cc391"
+    },
+    {
+      "id": "us-reconnect",
+      "title": "斷線後重新查單與庫存，重複成交去重",
+      "market": "US",
+      "path": "data/us/us-reconnect.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "disconnect",
+        "fill",
+        "inventory",
+        "limit",
+        "order_query",
+        "partial",
+        "quote",
+        "reconnect",
+        "scenario",
+        "submit"
+      ],
+      "sha256": "cb4b4e1d4671d8aa09e36c58a577032c96ff4b632d238cc38e62360832c6a70b"
+    },
+    {
+      "id": "us-recover",
+      "title": "逾時後查單確認已受理",
+      "market": "US",
+      "path": "data/us/us-recover.json",
+      "tags": [
+        "MUT",
+        "buy",
+        "fill",
+        "limit",
+        "order_query",
+        "partial",
+        "scenario",
+        "submit",
+        "timeout"
+      ],
+      "sha256": "64995a992e88c45a516dd3c7d8523c49ecb919f2cdd4feed8bf0b621dc6143b5"
+    },
+    {
+      "id": "us-rejected",
+      "title": "新單遭明確拒絕",
+      "market": "US",
+      "path": "data/us/us-rejected.json",
+      "tags": [
+        "MUT",
+        "buy",
+        "inventory",
+        "limit",
+        "order_query",
+        "rejected",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "39939bec905090d2282a168921d9909d66bd55acd1354369c1038c967fce6f34"
+    },
+    {
+      "id": "us-reserved",
+      "title": "部分持股已保留",
+      "market": "US",
+      "path": "data/us/us-reserved.json",
+      "tags": [
+        "MUT",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "9e4b63faf649c4b9cd1f9f17794810e2cd2c3ee983c2992f6e69dcf8537d1030"
+    },
+    {
+      "id": "us-sell",
+      "title": "賣出部分原有持股",
+      "market": "US",
+      "path": "data/us/us-sell.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "scenario",
+        "sell",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "02e1d5fec031f5b15fbecc3135ffddc64e2803380d60abd00fb7215a369f498b"
+    },
+    {
+      "id": "us-snapshot",
+      "title": "成交價與最佳一檔",
+      "market": "US",
+      "path": "data/us/us-snapshot.json",
+      "tags": [
+        "MUT",
+        "fixture",
+        "none",
+        "quote"
+      ],
+      "sha256": "ae5b8ac719295a33630a4762e5c34e2ca433bd4f3ed79dab0b17b9fb144e0a2e"
+    },
+    {
+      "id": "us-split",
+      "title": "多價位分批成交",
+      "market": "US",
+      "path": "data/us/us-split.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "82e540f26ae98b73c812e0883134de878ab3474955c65c1b6880b66c9f770c21"
+    },
+    {
+      "id": "us-twd",
+      "title": "美元報價、台幣交割的複委託",
+      "market": "US",
+      "path": "data/us/us-twd.json",
+      "tags": [
+        "TWD",
+        "ack",
+        "buy",
+        "fill",
+        "filled",
+        "inventory",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "terminal"
+      ],
+      "sha256": "6cddfaded173b16a749102de2d871a20f69bbf64822c6fb2ee87bbee0e3be715"
+    },
+    {
+      "id": "us-unknown-available",
+      "title": "庫存已知，可賣量未知",
+      "market": "US",
+      "path": "data/us/us-unknown-available.json",
+      "tags": [
+        "MUT",
+        "fixture",
+        "inventory",
+        "none"
+      ],
+      "sha256": "25b9c40091074d36be2d27a5a886a9cdca5919580a7e227faf59574963ceec31"
+    },
+    {
+      "id": "us-unknown",
+      "title": "送單逾時，結果未知，不重送",
+      "market": "US",
+      "path": "data/us/us-unknown.json",
+      "tags": [
+        "MUT",
+        "buy",
+        "limit",
+        "scenario",
+        "submit",
+        "timeout",
+        "unknown"
+      ],
+      "sha256": "e4c6ecc8b37cb2dcff3bba5ada747da09a471c11d4248a277fb4657e81445878"
+    },
+    {
+      "id": "us-working",
+      "title": "委託已受理，尚未成交",
+      "market": "US",
+      "path": "data/us/us-working.json",
+      "tags": [
+        "MUT",
+        "ack",
+        "buy",
+        "limit",
+        "order_query",
+        "scenario",
+        "submit",
+        "working"
+      ],
+      "sha256": "706186c535eb4c11c0a125b78c8077725cb6f142b5273df024a29ca7ad634581"
+    }
+  ]
+}

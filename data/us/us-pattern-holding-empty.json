@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "us-pattern-holding-empty",
+  "title": "查詢成功且庫存為空",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "TWD",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {
+      "ms": 0,
+      "type": "inventory",
+      "held": 0,
+      "available": null
+    }
+  ],
+  "expected": {
+    "status": "none",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

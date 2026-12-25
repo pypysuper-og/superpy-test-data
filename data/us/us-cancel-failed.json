@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "us-cancel-failed",
+  "title": "撤單失敗，原單仍可成交",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3,"limit":"100.00"},
+    {"ms":100,"type":"ack"},
+    {"ms":200,"type":"cancel_request"},
+    {"ms":300,"type":"cancel_rejected"},
+    {"ms":400,"type":"order_query","status":"working","filled":0},
+    {"ms":500,"type":"fill","execution":"E1","qty":3,"price":"100.00"},
+    {"ms":600,"type":"terminal","status":"filled","filled":3},
+    {"ms":700,"type":"inventory","held":3,"available":null}
+  ],
+  "expected": {
+    "status": "filled",
+    "held": 3,
+    "filled": 3,
+    "value": "300.00"
+  }
+}

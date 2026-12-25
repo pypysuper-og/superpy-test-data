@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "us-reserved",
+  "title": "部分持股已保留",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 5,
+  "events": [
+    {"ms":0,"type":"inventory","held":5,"available":2}
+  ],
+  "expected": {
+    "status": "none",
+    "held": 5,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

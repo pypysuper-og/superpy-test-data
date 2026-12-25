@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "tw-rejected",
+  "title": "新單遭明確拒絕",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3000,"limit":"100.00"},
+    {"ms":100,"type":"terminal","status":"rejected","filled":0},
+    {"ms":200,"type":"order_query","status":"rejected","filled":0},
+    {"ms":300,"type":"inventory","held":0,"available":0}
+  ],
+  "expected": {
+    "status": "rejected",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

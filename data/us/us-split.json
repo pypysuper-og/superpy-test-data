@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "us-split",
+  "title": "多價位分批成交",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "MUT",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3,"limit":"100.00"},
+    {"ms":100,"type":"ack"},
+    {"ms":200,"type":"fill","execution":"E1","qty":1,"price":"100.00"},
+    {"ms":300,"type":"fill","execution":"E2","qty":1,"price":"99.99"},
+    {"ms":400,"type":"fill","execution":"E3","qty":1,"price":"100.00"},
+    {"ms":500,"type":"terminal","status":"filled","filled":3},
+    {"ms":600,"type":"inventory","held":3,"available":null}
+  ],
+  "expected": {
+    "status": "filled",
+    "held": 3,
+    "filled": 3,
+    "value": "299.99"
+  }
+}

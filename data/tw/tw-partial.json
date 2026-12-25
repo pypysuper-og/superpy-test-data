@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "tw-partial",
+  "title": "部分成交與查單",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {"ms":0,"type":"submit","side":"buy","qty":3000,"limit":"100.00"},
+    {"ms":100,"type":"ack"},
+    {"ms":200,"type":"fill","execution":"E1","qty":1000,"price":"100.00"},
+    {"ms":300,"type":"order_query","status":"partial","filled":1000},
+    {"ms":400,"type":"inventory","held":1000,"available":null}
+  ],
+  "expected": {
+    "status": "partial",
+    "held": 1000,
+    "filled": 1000,
+    "value": "100000.00"
+  }
+}

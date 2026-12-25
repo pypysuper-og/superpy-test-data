@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "tw-pattern-holding-positive",
+  "title": "持有庫存，可賣量未知",
+  "source": "synthetic",
+  "kind": "fixture",
+  "market": "TW",
+  "product": "cash_equity",
+  "symbol": "2330",
+  "currency": "TWD",
+  "settlement": "TWD",
+  "timezone": "Asia/Taipei",
+  "unit": "share",
+  "opening": 7000,
+  "events": [
+    {
+      "ms": 0,
+      "type": "inventory",
+      "held": 7000,
+      "available": null
+    }
+  ],
+  "expected": {
+    "status": "none",
+    "held": 7000,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

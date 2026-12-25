@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "us-pattern-quote-below",
+  "title": "決策報價低於委託限價",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "TWD",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 0,
+  "events": [
+    {
+      "ms": 0,
+      "type": "quote",
+      "last": "99.99",
+      "bid": "99.99",
+      "ask": "100.01",
+      "trade_shares": 1,
+      "bid_shares": 4,
+      "ask_shares": 6
+    },
+    {
+      "ms": 250,
+      "type": "submit",
+      "side": "buy",
+      "qty": 4,
+      "limit": "100.00"
+    }
+  ],
+  "expected": {
+    "status": "pending",
+    "held": 0,
+    "filled": 0,
+    "value": "0.00"
+  }
+}

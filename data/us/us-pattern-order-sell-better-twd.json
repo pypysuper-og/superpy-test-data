@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "us-pattern-order-sell-better-twd",
+  "title": "賣出，成交價優於限價",
+  "source": "synthetic",
+  "kind": "scenario",
+  "market": "US",
+  "product": "sub_brokerage",
+  "symbol": "AAPL",
+  "currency": "USD",
+  "settlement": "TWD",
+  "timezone": "America/New_York",
+  "unit": "share",
+  "opening": 7,
+  "events": [
+    {
+      "ms": 0,
+      "type": "inventory",
+      "held": 7,
+      "available": 7
+    },
+    {
+      "ms": 250,
+      "type": "submit",
+      "side": "sell",
+      "qty": 4,
+      "limit": "100.00"
+    },
+    {
+      "ms": 500,
+      "type": "ack"
+    },
+    {
+      "ms": 750,
+      "type": "fill",
+      "execution": "E1",
+      "qty": 4,
+      "price": "100.01"
+    },
+    {
+      "ms": 1000,
+      "type": "terminal",
+      "status": "filled",
+      "filled": 4
+    },
+    {
+      "ms": 1250,
+      "type": "order_query",
+      "status": "filled",
+      "filled": 4
+    },
+    {
+      "ms": 1500,
+      "type": "inventory",
+      "held": 3,
+      "available": null
+    }
+  ],
+  "expected": {
+    "status": "filled",
+    "held": 3,
+    "filled": 4,
+    "value": "400.04"
+  }
+}
