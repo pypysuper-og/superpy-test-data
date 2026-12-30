@@ -28,6 +28,18 @@ def price(s):
 
 
 def verify(doc):
+    if doc["market"] == "FUT":
+        from futures_quotes import summarize
+        require(set(doc) == set("schema id title source kind market product symbol timezone unit events expected".split()),
+                "futures case fields")
+        require((doc["schema"], doc["source"], doc["kind"], doc["product"], doc["symbol"],
+                 doc["timezone"], doc["unit"]) ==
+                (1, "synthetic", "subscription", "domestic_futures", "TXF", "Asia/Taipei", "contract")
+                and re.fullmatch(r"fut-txf-[a-z]+(?:-[a-z]+)*", doc["id"]), "futures metadata")
+        result = summarize(replay(doc))
+        require(json.dumps(doc["expected"], sort_keys=True) == json.dumps(result, sort_keys=True),
+                f'{doc["id"]}: observed {result}')
+        return result
     require(set(doc) == set("schema id title source kind market product symbol currency settlement timezone unit opening events expected".split()), "case fields")
     tw = doc["market"] == "TW"
     contract = ("TW", "cash_equity", "2330", "TWD", "Asia/Taipei") if tw else (
@@ -112,7 +124,13 @@ def build(root=ROOT):
         doc = json.loads(raw)
         verify(doc)
         require(path.stem == doc["id"] and path.parent.name == doc["market"].lower(), "filename")
-        tags = {e["type"] for e in doc["events"]} | {doc["kind"], doc["settlement"], doc["expected"]["status"]}
+        tags = {e["type"] for e in doc["events"]} | {doc["kind"]}
+        if doc["market"] == "FUT":
+            tags.update(("TXF", "quote"))
+            if doc["expected"]["contract_changes"]:
+                tags.add("contract_changed")
+        else:
+            tags.update((doc["settlement"], doc["expected"]["status"]))
         if "-pattern-" in doc["id"]:
             tags.add("pattern")
         for e in doc["events"]:
@@ -125,7 +143,8 @@ def build(root=ROOT):
         return dict(library="superpy-test-data", version="1.1.0", schema=1, source="synthetic",
                     selection="observed_behavior_classes", boundary="normalized",
                     sdk_required=False, login_required=False, network_required=False, cases=rows)
-    return dict(library="superpy-test-data", version="1.0.0", schema=1, source="synthetic", boundary="normalized",
+    version = "1.2.0" if any(r["market"] == "FUT" for r in rows) else "1.0.0"
+    return dict(library="superpy-test-data", version=version, schema=1, source="synthetic", boundary="normalized",
                 sdk_required=False, login_required=False, network_required=False, cases=rows)
 
 

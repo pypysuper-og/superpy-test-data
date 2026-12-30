@@ -34,6 +34,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("case", nargs="?", default="tw-late-fill")
     doc = load(cli.parse_args().case)
+    if doc["market"] == "FUT":
+        cli.error("Quote-only case. Use python -B futures_quotes.py " + doc["id"])
     actual = account(doc)
     for field, value in actual.items():
         if value != Decimal(doc["expected"][field]):

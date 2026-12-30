@@ -1,6 +1,6 @@
 {
   "library": "superpy-test-data",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "schema": 1,
   "source": "synthetic",
   "boundary": "normalized",
@@ -8,6 +8,71 @@
   "login_required": false,
   "network_required": false,
   "cases": [
+    {
+      "id": "fut-txf-isolation",
+      "title": "相似代碼與其他商品不計入台指期",
+      "market": "FUT",
+      "path": "data/fut/fut-txf-isolation.json",
+      "tags": [
+        "TXF",
+        "quote",
+        "subscribe",
+        "subscribed",
+        "subscription",
+        "tick",
+        "unsubscribe"
+      ],
+      "sha256": "908a46096f6e6455ce9582f37c3d760e91ef95797f530fc7ad91003bbe0f1ff6"
+    },
+    {
+      "id": "fut-txf-month-change",
+      "title": "出現另一月份，保留原合約序列並提示核對",
+      "market": "FUT",
+      "path": "data/fut/fut-txf-month-change.json",
+      "tags": [
+        "TXF",
+        "contract_changed",
+        "quote",
+        "subscribe",
+        "subscribed",
+        "subscription",
+        "tick",
+        "unsubscribe"
+      ],
+      "sha256": "cd6a07784eb8e4a5ad9825a837d4685ed163b460e25d3df204a37ea76a07f7bc"
+    },
+    {
+      "id": "fut-txf-night",
+      "title": "五分鐘夜盤行情，包含安靜時段與同秒回呼",
+      "market": "FUT",
+      "path": "data/fut/fut-txf-night.json",
+      "tags": [
+        "TXF",
+        "quote",
+        "subscribe",
+        "subscribed",
+        "subscription",
+        "tick",
+        "unsubscribe"
+      ],
+      "sha256": "2a06112b3b6c3d02e5e588227e71a08c8d01a40a6075486e5269cd512788b232"
+    },
+    {
+      "id": "fut-txf-tick",
+      "title": "訂閱 TXF，逐筆回呼帶出月份合約",
+      "market": "FUT",
+      "path": "data/fut/fut-txf-tick.json",
+      "tags": [
+        "TXF",
+        "quote",
+        "subscribe",
+        "subscribed",
+        "subscription",
+        "tick",
+        "unsubscribe"
+      ],
+      "sha256": "583c7e229e5596496b45237beb7ec728c9e486a844e4fcd6f24525098f6921e2"
+    },
     {
       "id": "tw-cancel-failed",
       "title": "撤單失敗，原單仍可成交",

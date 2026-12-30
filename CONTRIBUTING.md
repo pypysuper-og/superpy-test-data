@@ -6,13 +6,14 @@
 
 ## 貢獻案例
 
-1. 在 `data/tw` 或 `data/us` 找一個相近案例，以新的英文小寫 ID 建立 JSON。ID 與檔名一致，用連字號分隔。
+1. 在 `data/tw`、`data/us` 或 `data/fut` 找一個相近案例，以新的英文小寫 ID 建立 JSON。ID 與檔名一致，用連字號分隔。台指期行情保留商品、合約和取消訂閱鍵，數量用口。
 2. 使用虛構價量與相對時間。請先自行計算預期結果，說明要防止哪一種錯誤。
 3. 在專案根目錄執行以下指令，確認只有預期的索引與測試變動。若新增案例，請同步調整案例數量測試。
 
 ```sh
 python -B verify.py --index
 python -B verify.py
+python -B replay.py check
 python -B -m unittest discover -s tests
 ```
 

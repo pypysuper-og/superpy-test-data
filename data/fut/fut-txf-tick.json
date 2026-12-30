@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "fut-txf-tick",
+  "title": "訂閱 TXF，逐筆回呼帶出月份合約",
+  "source": "synthetic",
+  "kind": "subscription",
+  "market": "FUT",
+  "product": "domestic_futures",
+  "symbol": "TXF",
+  "timezone": "Asia/Taipei",
+  "unit": "contract",
+  "events": [
+    {"type": "subscribe", "ms": 0, "symbol": "TXF"},
+    {"type": "subscribed", "ms": 24, "label": "qtTickv0.TWFuture.TXF"},
+    {"type": "tick", "ms": 80, "source_ms": -2400, "symbol": "TXFA7", "close": "21000", "volume": 1, "total_volume": 101},
+    {"type": "tick", "ms": 410, "source_ms": 398, "symbol": "TXFA7", "close": "21002", "volume": 2, "total_volume": 103},
+    {"type": "tick", "ms": 990, "source_ms": 978, "symbol": "TXFA7", "close": "21001", "volume": 1, "total_volume": 104},
+    {"type": "unsubscribe", "ms": 1200, "label": "qtTickv0.TWFuture.TXF"}
+  ],
+  "expected": {
+    "contract": "TXFA7",
+    "accepted": 3,
+    "ignored": 0,
+    "contract_changes": [],
+    "last": "21001",
+    "volume": 4,
+    "active": false
+  }
+}

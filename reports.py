@@ -16,6 +16,8 @@ def lots(qty):
 
 def reports(doc):
     """Yield only requested snapshots. Inventory and order queries are independent."""
+    if doc["market"] == "FUT":
+        return
     tw = doc["market"] == "TW"
     name = doc["symbol"]
     start = datetime.fromisoformat("2026-06-02T10:00:00" + ("+08:00" if tw else "-04:00"))

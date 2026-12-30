@@ -20,14 +20,18 @@ def catalog(market=None, tag=None):
 
 def load(case_id):
     row = next((r for r in catalog() if r["id"] == case_id), None)
-    if not row or not re.fullmatch(r"(tw|us)-[a-z-]+", case_id):
+    if not row or not re.fullmatch(r"(tw|us|fut)-[a-z]+(?:-[a-z]+)*", case_id):
         raise ValueError(f"Unknown case: {case_id}")
-    path = ROOT / "data" / case_id[:2] / (case_id + ".json")
+    market = case_id.partition("-")[0]
+    path = ROOT / "data" / market / (case_id + ".json")
+    if row["market"] != market.upper() or row["path"] != path.relative_to(ROOT).as_posix():
+        raise ValueError("Case path or market mismatch")
     raw = path.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(raw).hexdigest() != row["sha256"]:
         raise ValueError(f"Checksum mismatch: {case_id}")
     doc = json.loads(raw)
-    if doc["id"] != case_id or doc["schema"] != 1 or doc["source"] != "synthetic":
+    if (doc["id"] != case_id or doc["market"] != row["market"]
+            or doc["schema"] != 1 or doc["source"] != "synthetic"):
         raise ValueError("Unsupported case")
     return doc
 
@@ -51,7 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["list", "play", "check"])
     parser.add_argument("case", nargs="?")
-    parser.add_argument("--market", choices=["tw", "us", "TW", "US"])
+    parser.add_argument("--market", type=str.upper, choices=["TW", "US", "FUT"])
     parser.add_argument("--tag")
     parser.add_argument("--speed", type=float, default=0)
     args = parser.parse_args()

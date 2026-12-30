@@ -6,7 +6,7 @@
 
 <p align="center">
   給台灣開發者的 <strong>SuperPy 離線測試資料庫</strong><br>
-  用台股與美股複委託的合成案例，重播行情、核對委託與成交，檢查你的程式怎麼算庫存。
+  離線重播台指期行情，用台股與美股複委託的合成案例核對委託、成交與庫存。
 </p>
 
 <p align="center">
@@ -61,6 +61,8 @@ python -B reports.py us-late-fill
 | 你想測什麼？ | 可以從這裡開始 | 值得注意的地方 |
 | --- | --- | --- |
 | 行情更新 | [只更新委買賣](data/tw/tw-depth-only.json) · [一段時間沒有成交](data/tw/tw-quiet.json) | 買賣盤變動不等於新成交 |
+| 台指期逐筆行情 | [商品與合約代碼](data/fut/fut-txf-tick.json) · [五分鐘夜盤](data/fut/fut-txf-night.json) | 訂閱 `TXF`，回呼保留合約月份，取消時沿用原訂閱鍵 |
+| 合約辨識 | [排除相似代碼](data/fut/fut-txf-isolation.json) · [月份改變](data/fut/fut-txf-month-change.json) | 避免把不同商品或月份的價格併成同一條序列 |
 | 委託管理 | [台股市價買進](data/tw/tw-pattern-order-buy-market-twd.json) · [美股部分成交](data/us/us-partial.json) | 留意市價標示與累計成交數量 |
 | 撤單與部位 | [台股晚到成交](data/tw/tw-late-fill.json) · [美股撤單失敗](data/us/us-cancel-failed.json) | 送出撤單要求後，原單仍可能成交 |
 | 庫存查詢 | [零股](data/tw/tw-odd.json) · [未知可賣量](data/us/us-unknown-available.json) | 持有股數與可賣股數分開處理 |
@@ -72,8 +74,26 @@ python -B reports.py us-late-fill
 ```sh
 python -B replay.py list --market tw --tag market
 python -B replay.py list --market us --tag inventory
+python -B replay.py list --market fut --tag subscription
 python -B replay.py check
 ```
+
+## 訂閱 TXF，怎麼一筆都沒收到？
+
+[凱基的逐筆行情範例](https://superpy.kgieworld.com.tw/kgipythonapi/guide/fut/quoteSubscribeTick)用 `TXF` 訂閱，但回呼的 `symbol` 可以是帶月份的合約。若程式只接受 `tick.symbol == "TXF"`，這組案例會從 3 筆變成 0 筆。
+
+```sh
+python -B replay.py play fut-txf-tick
+python -B futures_quotes.py fut-txf-tick
+python -B futures_quotes.py fut-txf-month-change
+python -B replay.py check --market fut
+```
+
+第一行列出事件。第二行用[範例接收器](futures_quotes.py)核對答案，應顯示 `TXF -> TXFA7`、`accepted=3`、`volume=4` 和 `active=False`。第三行遇到 `TXFB7` 時保留原合約的 2 筆行情，列出新代碼供核對。最後一行驗證所有期貨案例。
+
+把 `replay(load("fut-txf-tick"))` 的事件送給自己的接收器，依序處理 `subscribe`、`subscribed`、`tick`、`unsubscribe`。收到 `subscribed` 後保存 `label`，結束時核對取消的鍵仍為 `qtTickv0.TWFuture.TXF`。將自己算出的合約、筆數、成交口數、末價與停止狀態對照 `expected`。`ignored` 只計不符合商品格式的回呼，`contract_changes` 另列未併入的其他月份。相似代碼與切月案例是刻意注入的測試輸入。
+
+想看一段較長的行情，可以用 `python -B replay.py play fut-txf-night --speed 60` 在約五秒內看完五分鐘。預設不等待。這組案例有 143 筆合成回呼，包含一段沒有新價的時間、先前的行情時間及同秒累計量逆序。保留接收順序，並分開看回呼筆數、成交口數與連線狀態。
 
 <a id="agent"></a>
 
@@ -107,9 +127,10 @@ print(case["expected"])
 
 ## 資料怎麼讀？
 
-- 每個案例處理一個商品，最多一張原始委託。`opening` 是期初持股，`events` 依接收順序排列，`ms` 是相對毫秒。數量以股為單位，價格為十進位字串，計算時建議使用 Decimal。
+- `events` 依接收順序排列，`ms` 是相對毫秒，價格為十進位字串。台股與美股案例最多一張原始委託，`opening` 是期初持股，數量用股。
+- `FUT` 案例只涵蓋台指期行情。`source_ms` 是相對於訂閱起點的合成行情時間，可能早於零。`close` 以點表示，`volume` 與 `total_volume` 分別為單筆及累計口數。這些案例不產生委託、成交回報或庫存。
 - `submit` 表示委託意圖，市價單使用 `price_type=market` 且沒有 `limit`。`fill` 是逐筆成交，同一案例內用 `execution` 去重。`order_query` 和 `terminal` 的 `filled` 是累計股數。
-- `expected` 記錄委託狀態、持股、累計成交股數與原幣成交總額。美股使用 USD 報價，MUT 表示外幣交割，TWD 表示台幣交割。案例沒有模擬匯率及實際扣款。
+- 台股與美股案例的 `expected` 記錄委託狀態、持股、累計成交股數與原幣成交總額。美股使用 USD 報價，MUT 表示外幣交割，TWD 表示台幣交割。案例沒有模擬匯率及實際扣款。
 - [報表工具](reports.py) 只在有查單或庫存事件時輸出部分欄位。台股整張委託與成交報表用張，庫存欄位 NETQTY0 用股。美股複委託的數量用股。未知的可賣量不能視為可全數賣出。
 
 ## 使用範圍與授權

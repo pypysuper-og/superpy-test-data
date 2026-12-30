@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "fut-txf-month-change",
+  "title": "出現另一月份，保留原合約序列並提示核對",
+  "source": "synthetic",
+  "kind": "subscription",
+  "market": "FUT",
+  "product": "domestic_futures",
+  "symbol": "TXF",
+  "timezone": "Asia/Taipei",
+  "unit": "contract",
+  "events": [
+    {"type": "subscribe", "ms": 0, "symbol": "TXF"},
+    {"type": "subscribed", "ms": 24, "label": "qtTickv0.TWFuture.TXF"},
+    {"type": "tick", "ms": 140, "source_ms": 128, "symbol": "TXFA7", "close": "22010", "volume": 1, "total_volume": 501},
+    {"type": "tick", "ms": 570, "source_ms": 558, "symbol": "TXFA7", "close": "22011", "volume": 4, "total_volume": 505},
+    {"type": "tick", "ms": 820, "source_ms": 808, "symbol": "TXFB7", "close": "22120", "volume": 1, "total_volume": 22},
+    {"type": "tick", "ms": 900, "source_ms": 888, "symbol": "TXFB7", "close": "22121", "volume": 2, "total_volume": 24},
+    {"type": "unsubscribe", "ms": 1050, "label": "qtTickv0.TWFuture.TXF"}
+  ],
+  "expected": {
+    "contract": "TXFA7",
+    "accepted": 2,
+    "ignored": 0,
+    "contract_changes": [
+      "TXFB7"
+    ],
+    "last": "22011",
+    "volume": 5,
+    "active": false
+  }
+}

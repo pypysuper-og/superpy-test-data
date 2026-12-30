@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "fut-txf-isolation",
+  "title": "相似代碼與其他商品不計入台指期",
+  "source": "synthetic",
+  "kind": "subscription",
+  "market": "FUT",
+  "product": "domestic_futures",
+  "symbol": "TXF",
+  "timezone": "Asia/Taipei",
+  "unit": "contract",
+  "events": [
+    {"type": "subscribe", "ms": 0, "symbol": "TXF"},
+    {"type": "subscribed", "ms": 24, "label": "qtTickv0.TWFuture.TXF"},
+    {"type": "tick", "ms": 120, "source_ms": 108, "symbol": "MXFA7", "close": "20800", "volume": 1, "total_volume": 55},
+    {"type": "tick", "ms": 320, "source_ms": 308, "symbol": "TXFA77", "close": "25000", "volume": 3, "total_volume": 100},
+    {"type": "tick", "ms": 440, "source_ms": 428, "symbol": "TXFR1", "close": "24000", "volume": 9, "total_volume": 999},
+    {"type": "tick", "ms": 660, "source_ms": 648, "symbol": "TXFL5", "close": "20200", "volume": 2, "total_volume": 400},
+    {"type": "tick", "ms": 830, "source_ms": 818, "symbol": "TXFL5", "close": "20201", "volume": 1, "total_volume": 401},
+    {"type": "tick", "ms": 925, "source_ms": 913, "symbol": "TXF202712", "close": "31000", "volume": 2, "total_volume": 44},
+    {"type": "unsubscribe", "ms": 1000, "label": "qtTickv0.TWFuture.TXF"}
+  ],
+  "expected": {
+    "contract": "TXFL5",
+    "accepted": 2,
+    "ignored": 4,
+    "contract_changes": [],
+    "last": "20201",
+    "volume": 3,
+    "active": false
+  }
+}

@@ -5,20 +5,71 @@ from unittest.mock import patch
 import replay
 from replay import load
 from reports import reports, lots
+from futures_quotes import summarize
 from verify import build, verify
 
 
 class LibraryTests(unittest.TestCase):
     def test_catalog(self):
         self.assertEqual(build(), json.loads(replay.CATALOG.read_text(encoding="utf-8")))
-        for market in ("tw", "us"):
+        for market in ("tw", "us", "fut"):
             rows = replay.catalog(market)
-            self.assertEqual(len(rows), {"tw":29, "us":30}[market])
+            self.assertEqual(len(rows), {"tw":29, "us":30, "fut":4}[market])
             for row in rows:
                 doc = load(row["id"])
                 self.assertEqual(verify(doc), doc["expected"])
                 self.assertEqual([ms for ms, _ in reports(doc)],
                                  [e["ms"] for e in doc["events"] if e["type"] in ("inventory", "order_query")])
+
+    def test_txf_subscription_and_cancel_key(self):
+        self.assertEqual(len(replay.catalog("fut", "subscription")), 4)
+        doc = load("fut-txf-tick")
+        events = list(replay.replay(doc))
+        self.assertEqual(events[0]["symbol"], "TXF")
+        self.assertEqual(events[1]["label"], "qtTickv0.TWFuture.TXF")
+        self.assertEqual(events[-1]["label"], events[1]["label"])
+        ticks = [e for e in events if e["type"] == "tick"]
+        self.assertEqual([t["symbol"] for t in ticks], ["TXFA7"] * 3)
+        self.assertFalse(any(t["symbol"] == doc["symbol"] for t in ticks))
+        self.assertEqual(summarize(events), dict(contract="TXFA7", accepted=3, ignored=0,
+                         contract_changes=[], last="21001", volume=4, active=False))
+        with self.assertRaises(ValueError):
+            summarize(events[:-1])
+        events[-1]["label"] = "qtTickv0.TWFuture.TXFA7"
+        with self.assertRaises(ValueError):
+            summarize(events)
+
+    def test_txf_isolation_and_month_change(self):
+        isolated = verify(load("fut-txf-isolation"))
+        self.assertEqual((isolated["contract"], isolated["accepted"], isolated["ignored"]),
+                         ("TXFL5", 2, 4))
+        changed = verify(load("fut-txf-month-change"))
+        self.assertEqual((changed["contract"], changed["contract_changes"], changed["volume"],
+                          changed["last"]), ("TXFA7", ["TXFB7"], 5, "22011"))
+
+    def test_txf_night_uses_receive_order(self):
+        doc = load("fut-txf-night")
+        ticks = [e for e in replay.replay(doc) if e["type"] == "tick"]
+        self.assertEqual(doc["events"][-1]["ms"], 300000)
+        self.assertEqual([sum(e["ms"] // 60000 == i for e in ticks) for i in range(5)],
+                         [22, 30, 47, 18, 26])
+        self.assertLess(ticks[0]["source_ms"], 0)
+        self.assertTrue(any(a["source_ms"] == b["source_ms"] and a["total_volume"] > b["total_volume"]
+                            for a, b in zip(ticks, ticks[1:])))
+        self.assertEqual(sum(t["volume"] for t in ticks), 224)
+        self.assertEqual(verify(doc)["accepted"], 143)
+        self.assertEqual(list(reports(doc)), [])
+
+    def test_txf_rejects_bad_fixture_or_answer(self):
+        for field, value in [("volume", True), ("close", "0"), ("ms", 1), ("source_ms", 123456)]:
+            doc = load("fut-txf-tick")
+            doc["events"][2][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify(doc)
+        doc = load("fut-txf-tick")
+        doc["expected"]["accepted"] = 0
+        with self.assertRaises(ValueError):
+            verify(doc)
 
     def test_integrity(self):
         with self.assertRaises(ValueError):
